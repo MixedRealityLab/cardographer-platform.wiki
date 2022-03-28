@@ -59,19 +59,26 @@ Currently cards are always specified and edited via a CSV (Comma-Separated Value
 
 “Upload CSV” will allow you to choose a local CSV file, upload it, and use the information in it to update/replace all of the cards in the current deck.  
 
-If you download the card CSV file for a deck based on the Databox example then the first few rows will look something like: 
+## CSV file example
 
+A basic CSV file to start with would be like the following:
 ```
-title:,ID,title,description,icon,group,width,height
-use:,id,name,content,attribute,back,width,height
-description:,,,,without dir or type,,
-export:,Y,Y,Y,Y,Y,,,
-default:,,,,59,88
+title:,id,name,description,category,back
+export:,Y,Y,Y,Y,Y
+card:,tutorial_basic_fish,Fish,Some fish,Basic,basic
 ```
 
-In most CSV files (including this) the values in the first row are the names of the columns, and specify what values in those columns mean. 
+The column definitions are below.
+There is one card defined in this example, "Fish".
 
-The special value “title:” in the first column here tells cardographer that this is a special format spreadsheet in which the first column values specify what each row is for. These row “types” are: 
+If you upload this file and download it again you will see additional 
+`use:`, `description:` and `default:` rows.
+
+## CSV File Format
+
+In most CSV files (including these) the values in the first row are the names of the columns, and specify what values in those columns mean. 
+
+The special value “title:” in the first column tells cardographer that this is a special format spreadsheet in which the first column values specify what each row is for. These row “types” are: 
 
 - “title:”, the first row containing the names of the columns 
 - “use:”, which gives cardographer a hint about what each column means (see below) 
@@ -80,20 +87,27 @@ The special value “title:” in the first column here tells cardographer that 
 - “default:”, any default values for that column; not current used/useful. 
 - “card:”, a row which specifies one card 
 
-There are a few important column “use:” values you may need: 
+Note, if you don't include "use:" initially then cardographer uses the "title:" value to guess the use, so using the following as titles is also a good idea...
+
+There are a few important values you may need in the “use:” row: 
 
 - “id”, a unique identifier for each card, which should normally be a string without spaces in the format “DECKNAME_CATEGORYNAME_CARDNAME”, for example “Databox_Data_Bank”. Please use only letters, numbers, ‘_’ and ‘-’ in an ID (any spaces will be converted to ‘_’ in filenames). But note that card backs have IDs like "back:BACKNAME".
 - “name”, the human-readable name of the card, which will be shown analysis views (if defined) 
 - “description”, a description of the card, which will also be available in analysis views. 
 - “category”, an assignment of the card to a particular group (cf a suit in normal playing cards), which will also be available in analysis views 
-- “back”, the ID of the “back” image for this card. Again, please use only letters, numbers, ‘_’ and ‘-’ in an ID (any spaces will be converted to ‘_’ in filenames). 
+- “back”, the name of the “back” for this card (i.e. its ID, but without "back:"). Again, please use only letters, numbers, ‘_’ and ‘-’ in an ID (any spaces will be converted to ‘_’ in filenames). 
 - “attribute”, a user-defined column with no special meaning (but still usable when building cards). 
+- (TODO: “aka” support for legacy IDs) 
 
-(TODO: “aka” support for legacy IDs) 
+Note, if you are making a deck where each category has a different back then you will need 2 columns with (almost) the same values, one of type “category” (used in the analysis) and one of type “back” (used to specify the matching back). 
 
-Note, you may need end up with 2 columns with (almost) the same values, one of type “category” and one of type “back”. 
+## Updating Card Definitions
 
-Note that currently: 
+In general you should be able to download the CSV definitions from one deck and upload it to a new deck to create the same cards.
+
+Or download it, edit it (adding, removing and changing cards) and upload it again, for example if you lose the original CSV file.
+
+However, note that currently: 
 
 - You can add more columns – just add them to the spreadsheet and upload it 
 - You can change a column’s use – just change that use: value and upload it 
@@ -101,9 +115,7 @@ Note that currently:
 - A “card:” row with an ID that starts with “back:” defines a card back, not a card (e.g. “back:Data” defines the back “Data”) 
 - A back row should be given the type “back:” but currently these rows are discarded, so use row type “card:” for now. 
 
-If you upload a CSV file that doesn’t start with “title:” then the platform will assume that the first row is still the column name. For new columns with no “use:” row the default use is based on the name, e.g. a new column called “description” would be assumed to be (i.e. have use) a description. 
-
-You may find it easier to maintain or generate a card definition CSV file in this simpler form. In this case you will still need to create or edit the extended CSV definition at least once in order to set/check the column use and export settings. 
+If you upload a CSV file that doesn’t start with “title:” then the platform will assume that the first row is still the column name. For new columns with no “use:” row the default use is based on the name, e.g. a new column called “description” would be assumed to be (i.e. have use) a description. You may find it easier to maintain or generate a card definition CSV file in this simpler form. However, in this case you will still need to create or edit the extended CSV definition at least once in order to set/check the column use and export settings: at present "export:" defaults to no, which typically means that the card building process won't work until/unless you download the CSV, set "export:" to "Y" for most/all columns, and upload it again.
 
 # Building Cards 
 
