@@ -123,10 +123,10 @@ The process of generating card images from the card definitions is called “bui
 
 ![deck_build_tab](https://user-images.githubusercontent.com/194427/160415495-d6db4d05-9922-49e8-a202-8224fdbf8315.png)
 
-The view shows the build-related files that currently exist and (top left) 3 iconic options: 
+The view shows the build-related files that currently exist (if any) and (top left) (2 or) 3 iconic options: 
 
 - Build (hammer), which attempt to run the card build process 
-- Download, which will download a zip file of all the visible files 
+- Download, which will download a zip file of all the visible files (this isn't shown if there are no files)
 - Upload, which will open a dialog allowing you to upload/replace files for use in this revision of the current deck. 
 
 Note, the upload size is limited, probably about 10MB. So you may need to scale images. Also note that the initial deck builder uses “squib”, which will only handle PNG and SVG images/icons (not JPEGs). 
@@ -137,16 +137,6 @@ The trash can icon will delete the corresponding file (or directory).
 If you created a deck from “Create Empty Deck” then there will be no files, and you will need to upload everything you need. 
 
 The build process should either create a new set of card images in the “_output” directory, or show an error message from the card builder above the file list. These errors tend to be very technical and hard to interpret! 
-
-## Generated Images 
-
-To download your card images, for example for use in Miro, after a successful build click on the “_output” folder and either download all the output as a zip (Download/down arrow icon) or open and save each individual image. 
-
-The default squib builder will build three outputs: 
-
-- Individual PNG file images, with filename the same as the card ID 
-- Card “atlas” images (PNG files named after the card back, “_Atlas_” and a page number), to be used in the virtual tabletop interface, where one image includes the fronts of the several cards. There is a different atlas for each card back in the deck. 
-- Printable card PDF files (named after the card back and “_output”), which have cut markings for easily cutting out a copy of each card. (although currently there will not be enough back back images to go around…). 
 
 ## Using Squib 
 
@@ -159,12 +149,14 @@ If you use the Databox template (or similar) you will see the following importan
 - “config.yml” – some default squib configuration, e.g. for warnings. You probably won’t need to change this. 
 - “layout.yml” – defines that layout of visual elements on the cards, and is a key part of using squib. The default units are pixels but other units including “mm” and “cells” or “c” (0.125 inches) can be used for resolution-independent positioning. 
 
-deck.rb is where all the work is done. The sample one: 
+With luck you may find some examples in 
+[github](https://github.com/MixedRealityLab/cardographer-platform/tree/main/examples/squib).
+
+deck.rb is where all the work is done. It: 
 
 - Reads the options file 
 - Reads the CSV file defining the cards to generate  
-- Reads a file “icons/credits.yml” – this is specific to the example’s use of noun project images which need to have credits included in the card 
-- A call to “Squib::Deck.new” which will make the deck, and within that 
+- Calls “Squib::Deck.new” which will make the deck, and within that is
 - A sequence of lines which add a visual element to all (or a subset of) the cards being generated 
 - A final set of “save_...” commands which generate the output files. 
 
@@ -174,12 +166,24 @@ Examples of squib visual commands/elements include:
 - “text” – some text 
 - “png” or “svg” – insert a PNG or SVG file 
 
-Note that arguments like “layout: ‘description’” tell squib to position that visual element according to the corresponding definition in the layout file (layout.yml). 
-
-Note that expressions like “data[‘title’]” mean the values in the “title” column of the spreadsheet. 
+Notes:
+- squib doesn't support JPG files, so you'll need to convert them externally or from deck.rb
+- arguments like “layout: ‘description’” tell squib to position that visual element according to the corresponding definition in the layout file (layout.yml). 
+- expressions like “data[‘name’]” mean the values in the “name” column of the spreadsheet. 
 
 After a build has completed you will also see (per back) “.csv” files, which contain the card definition data used by the build and per-back “_options.yml” files, which include the specific options used. But note that individual card image files are renamed at the end of the build to match the card ID in the spreadsheet. 
 
 For more details of how to use squib to create particular card layouts please refer to squib’s own documentation, 
 [https://squib.rocks/](https://squib.rocks/) & 
 [https://squib.readthedocs.io/](https://squib.readthedocs.io/)
+
+## Generated Images 
+
+To download your card images, for example for use in Miro, after a successful build click on the “_output” folder and either download all the output as a zip (Download/down arrow icon) or open and save each individual image. 
+
+The default squib builder will build three outputs: 
+
+- Individual PNG file images, with filename the same as the card ID 
+- Card “atlas” images (PNG files named after the card back, “_Atlas_” and a page number), to be used in the virtual tabletop interface, where one image includes the fronts of the several cards. There is a different atlas for each card back in the deck. 
+- Printable card PDF files (named after the card back and “_output”), which have cut markings for easily cutting out a copy of each card. (although currently there will not be enough back back images to go around…). 
+
