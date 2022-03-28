@@ -1,0 +1,173 @@
+Cardographer Platform, 2021-12-09, version 1 
+
+# Pre-requisites 
+
+You need to have registered with the cardographer platform website and be logged in. 
+
+# Creating a New Deck 
+
+Navigate to the Decks tab. 
+
+![decks tab](https://user-images.githubusercontent.com/194427/160412858-76ee50f6-27e6-4374-b923-425b105fce4d.png)
+
+Click “New Deck” and you should see a list of available “template” decks that you can copy: 
+
+![create_deck_dialog](https://user-images.githubusercontent.com/194427/160413093-d6bee48b-aea1-468a-b14c-3289b5564c9b.png)
+
+Click the deck that you want to copy as a starting point, but note: 
+
+- “Databox” is an example deck of cards with a title, icon, description text and category (name and icon) (example below) 
+- “Blank Deck” has no predefined deck attributes/columns and no initial build files which will need quite a lot more work to start building cards with. 
+- Other decks have probably been created by other site users and may or may not work! 
+
+# Editing Deck Metadata 
+
+Once a new deck has been created, or selecting an existing deck from the Decks tab, will show (initially) the Details tab for that particular deck. Note the deck name just below the tabs.  
+ 
+![deck_details_tab](https://user-images.githubusercontent.com/194427/160413313-a9cf939d-1a50-41a7-97d8-7852b93b7158.png)
+
+The checkboxes at the bottom are used to set the state of the deck: 
+- “Usable” – the deck is nominally ready to use, and, for example, will appear in the deck list offered in the Session decks view. 
+- “Public” – deck will be available to other site users. 
+- “Locked” – changes to cards should be prevented. 
+- “Template” – deck is available to make a copy from (in Create Deck), but may NOT be available to use as a regular deck. 
+- “Disable re-build” – rebuilding card images should be prevented. 
+
+Don’t forget to “Save” if you make any changes. 
+
+# Deck Revisions and Versions 
+
+Clicking on the revision name and chooser (grey text to the right of the deck name in the tab bar, e.g. “v1 initial” in the figure above) will show the “revisions” that exist for the current deck. There is always one initial revision: 
+
+![deck_revisions](https://user-images.githubusercontent.com/194427/160413573-2ee96bf9-8d32-4706-9f9e-1a7c2378e343.png)
+
+A Revision is a version of the cards. Normally you would have one revision for each published or widely used version of a deck of cards. Normally you would only be making changes to the most recent revision, and older revisions would be “Locked” and “Disable re-build” so that they can’t be changed by accident. 
+
+“+ New Revision” creates a new revision of the deck that can be edited without affecting any other revision of the deck. 
+
+“Delete Deck” will delete the entire deck including all of its revisions. You should never normally delete a deck that has been used in anger! 
+
+# Specifying Cards 
+
+The Cards tab for a specific deck (and revision) lists the cards currently in the deck. 
+
+![deck_cards_tab](https://user-images.githubusercontent.com/194427/160413656-104332c7-7fe1-4768-ac02-39ddba0a9639.png)
+
+Currently cards are always specified and edited via a CSV (Comma-Separated Value) file, which is a kind of spreadsheet file that can be exported from Excel and similar applications. 
+
+“Download CSV” will download a CSV file which contains all of the information in the system about the cards in the current deck. If you created a deck using “Create Blank Deck” then there are no spreadsheet columns defined and this option will not be available until you upload some initial definitions. 
+
+“Upload CSV” will allow you to choose a local CSV file, upload it, and use the information in it to update/replace all of the cards in the current deck.  
+
+If you download the card CSV file for a deck based on the Databox example then the first few rows will look something like: 
+
+```
+title:,ID,title,description,icon,group,width,height
+use:,id,name,content,attribute,back,width,height
+description:,,,,without dir or type,,
+export:,Y,Y,Y,Y,Y,,,
+default:,,,,59,88
+```
+
+In most CSV files (including this) the values in the first row are the names of the columns, and specify what values in those columns mean. 
+
+The special value “title:” in the first column here tells cardographer that this is a special format spreadsheet in which the first column values specify what each row is for. These row “types” are: 
+
+- “title:”, the first row containing the names of the columns 
+- “use:”, which gives cardographer a hint about what each column means (see below) 
+- “description:”, optional explanation for each column 
+- “export:”, should normally be “Y”, so that the values in that column are “exported” to the card building process 
+- “default:”, any default values for that column; not current used/useful. 
+- “card:”, a row which specifies one card 
+
+There are a few important column “use:” values you may need: 
+
+- “id”, a unique identifier for each card, which should normally be a string without spaces in the format “DECKNAME_CATEGORYNAME_CARDNAME”, for example “Databox_Data_Bank”. Please use only letters, numbers, ‘_’ and ‘-’ in an ID (any spaces will be converted to ‘_’ in filenames). But note that card backs have IDs like "back:BACKNAME".
+- “name”, the human-readable name of the card, which will be shown analysis views (if defined) 
+- “description”, a description of the card, which will also be available in analysis views. 
+- “category”, an assignment of the card to a particular group (cf a suit in normal playing cards), which will also be available in analysis views 
+- “back”, the ID of the “back” image for this card. Again, please use only letters, numbers, ‘_’ and ‘-’ in an ID (any spaces will be converted to ‘_’ in filenames). 
+- “attribute”, a user-defined column with no special meaning (but still usable when building cards). 
+
+(TODO: “aka” support for legacy IDs) 
+
+Note, you may need end up with 2 columns with (almost) the same values, one of type “category” and one of type “back”. 
+
+Note that currently: 
+
+- You can add more columns – just add them to the spreadsheet and upload it 
+- You can change a column’s use – just change that use: value and upload it 
+- You CANNOT change a column’s name or delete a column that exists (you'll have to start a new Deck if you run into trouble like this)
+- A “card:” row with an ID that starts with “back:” defines a card back, not a card (e.g. “back:Data” defines the back “Data”) 
+- A back row should be given the type “back:” but currently these rows are discarded, so use row type “card:” for now. 
+
+If you upload a CSV file that doesn’t start with “title:” then the platform will assume that the first row is still the column name. For new columns with no “use:” row the default use is based on the name, e.g. a new column called “description” would be assumed to be (i.e. have use) a description. 
+
+You may find it easier to maintain or generate a card definition CSV file in this simpler form. In this case you will still need to create or edit the extended CSV definition at least once in order to set/check the column use and export settings. 
+
+# Building Cards 
+
+The process of generating card images from the card definitions is called “building” and it done under the deck (and revision) “Build” tab. 
+
+![deck_build_tab](https://user-images.githubusercontent.com/194427/160415495-d6db4d05-9922-49e8-a202-8224fdbf8315.png)
+
+The view shows the build-related files that currently exist and (top left) 3 iconic options: 
+
+- Build (hammer), which attempt to run the card build process 
+- Download, which will download a zip file of all the visible files 
+- Upload, which will open a dialog allowing you to upload/replace files for use in this revision of the current deck. 
+
+Note, the upload size is limited, probably about 10MB. So you may need to scale images. Also note that the initial deck builder uses “squib”, which will only handle PNG and SVG images/icons (not JPEGs). 
+See [squib](https://squib.rocks/) and [docs](https://squib.readthedocs.io/)
+
+The trash can icon will delete the corresponding file (or directory). 
+
+If you created a deck from “Create Empty Deck” then there will be no files, and you will need to upload everything you need. 
+
+The build process should either create a new set of card images in the “_output” directory, or show an error message from the card builder above the file list. These errors tend to be very technical and hard to interpret! 
+
+## Generated Images 
+
+To download your card images, for example for use in Miro, after a successful build click on the “_output” folder and either download all the output as a zip (Download/down arrow icon) or open and save each individual image. 
+
+The default squib builder will build three outputs: 
+
+- Individual PNG file images, with filename the same as the card ID 
+- Card “atlas” images (PNG files named after the card back, “_Atlas_” and a page number), to be used in the virtual tabletop interface, where one image includes the fronts of the several cards. There is a different atlas for each card back in the deck. 
+- Printable card PDF files (named after the card back and “_output”), which have cut markings for easily cutting out a copy of each card. (although currently there will not be enough back back images to go around…). 
+
+## Using Squib 
+
+Squib is a fairly complicated tool written in Ruby for creating card images from spreadsheets (CSV files). 
+
+If you use the Databox template (or similar) you will see the following important initial files: 
+
+- “deck.rb” – the Ruby program that is run by the deck builder. 
+- “options.yml” – default build options that are used by deck.rb, e.g. to specify card size and DPI. Some options here are over-ridden by the build process (e.g. some of the file name options). 
+- “config.yml” – some default squib configuration, e.g. for warnings. You probably won’t need to change this. 
+- “layout.yml” – defines that layout of visual elements on the cards, and is a key part of using squib. The default units are pixels but other units including “mm” and “cells” or “c” (0.125 inches) can be used for resolution-independent positioning. 
+
+deck.rb is where all the work is done. The sample one: 
+
+- Reads the options file 
+- Reads the CSV file defining the cards to generate  
+- Reads a file “icons/credits.yml” – this is specific to the example’s use of noun project images which need to have credits included in the card 
+- A call to “Squib::Deck.new” which will make the deck, and within that 
+- A sequence of lines which add a visual element to all (or a subset of) the cards being generated 
+- A final set of “save_...” commands which generate the output files. 
+
+Examples of squib visual commands/elements include: 
+
+- “background” – whole card background colour 
+- “text” – some text 
+- “png” or “svg” – insert a PNG or SVG file 
+
+Note that arguments like “layout: ‘description’” tell squib to position that visual element according to the corresponding definition in the layout file (layout.yml). 
+
+Note that expressions like “data[‘title’]” mean the values in the “title” column of the spreadsheet. 
+
+After a build has completed you will also see (per back) “.csv” files, which contain the card definition data used by the build and per-back “_options.yml” files, which include the specific options used. But note that individual card image files are renamed at the end of the build to match the card ID in the spreadsheet. 
+
+For more details of how to use squib to create particular card layouts please refer to squib’s own documentation, 
+[https://squib.rocks/](https://squib.rocks/) & 
+[https://squib.readthedocs.io/](https://squib.readthedocs.io/)
