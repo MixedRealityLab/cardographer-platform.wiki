@@ -68,6 +68,9 @@ export:,Y,Y,Y,Y,Y
 card:,tutorial_basic_fish,Fish,Some fish,Basic,basic
 ```
 
+You should find some more examples in 
+[github](https://github.com/MixedRealityLab/cardographer-platform/tree/main/examples).
+
 The column definitions are below.
 There is one card defined in this example, "Fish".
 
@@ -149,7 +152,7 @@ If you use the Databox template (or similar) you will see the following importan
 - “config.yml” – some default squib configuration, e.g. for warnings. You probably won’t need to change this. 
 - “layout.yml” – defines that layout of visual elements on the cards, and is a key part of using squib. The default units are pixels but other units including “mm” and “cells” or “c” (0.125 inches) can be used for resolution-independent positioning. 
 
-With luck you may find some examples in 
+You should find some examples in 
 [github](https://github.com/MixedRealityLab/cardographer-platform/tree/main/examples/squib).
 
 deck.rb is where all the work is done. It: 
@@ -167,7 +170,7 @@ Examples of squib visual commands/elements include:
 - “png” or “svg” – insert a PNG or SVG file 
 
 Notes:
-- squib doesn't support JPG files, so you'll need to convert them externally or from deck.rb
+- squib doesn't support JPG files, so you'll need to convert them externally or from deck.rb (but see for example [jpg2png.rb](https://github.com/MixedRealityLab/cardographer-platform/blob/main/examples/squib/jpg2png.rb))
 - arguments like “layout: ‘description’” tell squib to position that visual element according to the corresponding definition in the layout file (layout.yml). 
 - expressions like “data[‘name’]” mean the values in the “name” column of the spreadsheet. 
 
