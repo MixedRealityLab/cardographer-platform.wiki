@@ -6,6 +6,11 @@ Status:
 * basic card creation support (using Squib for card image generation)
 * links to Miro for online card sessions
 * basic card use analysis support
+* cardographer-tabletop integration is not there yet (coming soon...)
+
+Please use the 
+[cardographer-platform issue tracker](https://github.com/MixedRealityLab/cardographer-platform/issues)
+for bug reports and feature requests.
 
 # Documentation
 
