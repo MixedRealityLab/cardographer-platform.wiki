@@ -193,3 +193,15 @@ The default squib builder will build three outputs:
 - Card “atlas” images (PNG files named after the card back, “_Atlas_” and a page number), to be used in the virtual tabletop interface, where one image includes the fronts of the several cards. There is a different atlas for each card back in the deck. 
 - Printable card PDF files (named after the card back and “_output”), which have cut markings for easily cutting out a copy of each card. (although currently there will not be enough back back images to go around…). 
 
+# Importing Existing Cards
+
+If you have already created your cards elsewhere (e.g. using InDesign or Illustrator) then the simplest way to make them available within Cardographer is to currently to use a simple Squib card generator which uses your existing full-card images on otherwise blank cards. 
+See the [MRT cards](https://github.com/MixedRealityLab/cardographer-platform/tree/main/examples/squib/MRT) builder as an example.
+You will need to upload the card face/back images to Cardographer (probably in a new build sub-directory).
+
+You will also need to have and upload a card metadata CSV file. 
+As minimum this will need to specify the card ID, existing image name (if different) and card back.
+But it is useful to include the card title, description, etc. (e.g. for subsequent analysis or in future accessibility).
+
+Note again that squib doesn't support JPG files, so if your existing card face images are JPGs then you'll need to convert them externally to PNGs, or do it programmatically from deck.rb (see for example [jpg2png.rb](https://github.com/MixedRealityLab/cardographer-platform/blob/main/examples/squib/jpg2png.rb))
+
