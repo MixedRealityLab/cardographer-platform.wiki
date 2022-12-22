@@ -4,8 +4,8 @@ Cardographer Platform is a web platform for the lifecycle of card-based ideation
 
 Status:
 * basic card creation support (using Squib for card image generation)
-* links to Miro for online card sessions
-* basic card use analysis support
+* integrates with [Miro](https://miro.com/) for online card sessions
+* basic card use analysis and visualisation support
 * cardographer-tabletop integration is not there yet (coming soon...)
 
 Please use the 
@@ -22,8 +22,8 @@ for bug reports and feature requests.
 
 # Web Access
 
-Note, there is a version of cardographer platform hosted by the University of Nottingham,
-but currently (March 2022) this is only for local researchers. 
+Note, there is a version of Cardographer platform hosted by the University of Nottingham,
+but currently (December 2022) this is only for local researchers. 
 But of course you can host your own instance :-)
 
 # See also
