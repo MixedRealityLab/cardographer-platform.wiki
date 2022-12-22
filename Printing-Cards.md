@@ -25,10 +25,20 @@ Note, other output options in Squib allow you to "cut" the bleed from e.g. the P
 
 # Generating a Printable PDF
 
-To date (December 2022) we have only taken one set of cards right through to printing from Cardographer; these are the [RRI Prompts and Practice cards](http://doi.org/10.17639/nott.7243).
+To date (December 2022) we have only taken one set of cards right through to printing from Cardographer; these are the [RRI Prompts and Practice cards](http://doi.org/10.17639/nott.7243), see also [github](https://github.com/MixedRealityLab/cardographer-platform/tree/main/examples/squib/RRI).
 
 When you [create a new deck](https://github.com/MixedRealityLab/cardographer-platform/wiki/Creating-a-Card-Deck) in Cardographer you get an initial set of squib files (program and configuration).
 These will be set up for a particular card and bleed size, and output files.
+The typical output files are:
+- a PNG image of the front of each card and (one) of each card back;
+- a PNG image "atlas" of all of the cards with the same back, with one copy of the card back (used in the Virtual Tabletop);
+- a PDF of all of the cards with the same back, with one copy of the card back (for proofing or reading).
+
+Including the special option `even_is_back: true` in "options.yml" will cause Cardographer to (re)run the card building process with a CSV file with all the cards, alternating fronts and backs, for generating a print-ready PDF.
+But note that your deck.rb program will still need to detect this and generate appropriate output files.
+You can use [custom sprues](https://squib.readthedocs.io/en/latest/sprues.html) to specify a PDF output layout with (e.g.) [exact-size cards](https://rdmc.nottingham.ac.uk/bitstream/handle/internal/9564/RRI%20Prompts%20And%20Practice%20Cards-2.1-3mm%20Bleed.pdf) for commercial printing or [cut-and-fold versions](https://rdmc.nottingham.ac.uk/bitstream/handle/internal/9564/RRI%20Prompts%20and%20Practice%202.1%20cut-and-fold.pdf) for test-printing on A4 paper.
+
+See [Creating a Card Deck](https://github.com/MixedRealityLab/cardographer-platform/wiki/Creating-a-Card-Deck) for more on using Cardographer to generate cards in general.
 
 # Additional Artwork, e.g. Boxes
 
@@ -38,5 +48,3 @@ But you should be able to use the templates provided by your printer.
 For example, we have used [Ivory Graphics' SVG templates](https://www.ivory.co.uk/templates) and created the artwork in [InkScape](https://inkscape.org/) (although, as with Squib, this is sRGB only).
 This include layers showing the required bleed, folds and safe areas (which you should hide before generating your final PDF for printing).
 
-# 
-***
