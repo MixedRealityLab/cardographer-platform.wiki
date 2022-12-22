@@ -19,6 +19,7 @@ for bug reports and feature requests.
 * [Creating Card Decks](https://github.com/MixedRealityLab/cardographer-platform/wiki/Creating-a-Card-Deck)
 * [Using with Miro](https://github.com/MixedRealityLab/cardographer-platform/wiki/Using-Cardographer-with-Miro)
 * [Analysing Card Use](https://github.com/MixedRealityLab/cardographer-platform/wiki/Analysing-Card-Use)
+* [Printing Cards](https://github.com/MixedRealityLab/cardographer-platform/wiki/Printing-Cards)
 
 # Web Access
 
