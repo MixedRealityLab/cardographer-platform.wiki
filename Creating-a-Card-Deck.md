@@ -155,6 +155,8 @@ If you use the Databox template (or similar) you will see the following importan
 You should find some examples in 
 [github](https://github.com/MixedRealityLab/cardographer-platform/tree/main/examples/squib).
 
+Note that setting `even_is_back: true` in "options.yml" will cause Cardographer to (additionally) run deck.rb on the entire deck of cards, alternating fronts and backs in the CSV file. This can be used to generate a print-ready PDF file (see [Printing Cards](https://github.com/MixedRealityLab/cardographer-platform/wiki/Printing-Cards)).
+
 deck.rb is where all the work is done. It: 
 
 - Reads the options file 
@@ -170,6 +172,7 @@ Examples of squib visual commands/elements include:
 - “png” or “svg” – insert a PNG or SVG file 
 
 Notes:
+- if you want to change the size (or print bleed) of the cards then do this as early as possible before tweaking any other aspects of the layout (see also [Printing Cards](https://github.com/MixedRealityLab/cardographer-platform/wiki/Printing-Cards)).
 - squib doesn't support JPG files, so you'll need to convert them externally or from deck.rb (but see for example [jpg2png.rb](https://github.com/MixedRealityLab/cardographer-platform/blob/main/examples/squib/jpg2png.rb))
 - arguments like “layout: ‘description’” tell squib to position that visual element according to the corresponding definition in the layout file (layout.yml). 
 - expressions like “data[‘name’]” mean the values in the “name” column of the spreadsheet. 
