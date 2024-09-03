@@ -100,6 +100,7 @@ There are a few important values you may need in the “use:” row:
 - “category”, an assignment of the card to a particular group (cf a suit in normal playing cards), which will also be available in analysis views 
 - “back”, the name of the “back” for this card (i.e. its ID, but without "back:"). Again, please use only letters, numbers, ‘_’ and ‘-’ in an ID (any spaces will be converted to ‘_’ in filenames). 
 - “attribute”, a user-defined column with no special meaning (but still usable when building cards). 
+- "frontUrl", the URL of the card face image used e.g. by the cardographer web app (set internally if the deck is built in cardographer, but can be used to make a deck using existing images)
 - (TODO: “aka” support for legacy IDs) 
 
 Note, if you are making a deck where each category has a different back then you will need 2 columns with (almost) the same values, one of type “category” (used in the analysis) and one of type “back” (used to specify the matching back). 
@@ -132,18 +133,45 @@ The view shows the build-related files that currently exist (if any) and (top le
 - Download, which will download a zip file of all the visible files (this isn't shown if there are no files)
 - Upload, which will open a dialog allowing you to upload/replace files for use in this revision of the current deck. 
 
-Note, the upload size is limited, probably about 10MB. So you may need to scale images. Also note that the initial deck builder uses “squib”, which will only handle PNG and SVG images/icons (not JPEGs). 
-See [squib](https://squib.rocks/) and [docs](https://squib.readthedocs.io/)
+In you upload a ZIP file it will be unpacked automatically, e.g. if you want to upload several images at once. 
+But note that the upload size is typically limited to a few MB, so you may need to scale images. 
 
 The trash can icon will delete the corresponding file (or directory). 
 
 If you created a deck from “Create Empty Deck” then there will be no files, and you will need to upload everything you need. 
+
+## Using Existing Cards
+
+If you have already created your cards elsewhere (e.g. using InDesign or Illustrator) then the simplest way to make them available within Cardographer is to create a simple card definition which uses your existing full-card images. 
+
+A deck created in this way should work in the Cardographer web app but not in the virtual tabletop; if you need to generate additional output files (atlas files or PDFs) then you will need to rebuild the cards from the face images as described below under "Re-building Existing Cards".
+
+As minimum this will need to specify the card ID ("ID") and card face image URL ("frontUrl").
+But it is useful to include the card title, description, category, etc. (e.g. for subsequent analysis or in future accessibility).
+
+Then:
+- Upload the initial card definition CSV file
+- Go to the build tab and Upload the card face images (e.g. as a ZIP file) (this assumes that you want to host the card image files on Cardographer)
+- Make a note of the URL of the uploaded image files (which will be something like "https://cardographer.cs.nott.ac.uk/uploads/.../1/images/...png")
+- Populate the CSV file column "frontUrl" with the respective card face image URL
+- Re-upload the card definition CSV file
+
+That's all. 
+
+If you now want to share the deck electronically (i.e. in the Cardographer webapp) then create a new session and add this deck to it, then share the session's "cards" URL.
+
+## Building in Cardographer
+
+Given enough information, Cardographer can "build", i.e. generate, the card images and other related files (e.g. atlas files for unity and PDF files for printing).
 
 The build process should either create a new set of card images in the “_output” directory, or show an error message from the card builder above the file list. These errors tend to be very technical and hard to interpret! 
 
 ## Using Squib 
 
 Squib is a fairly complicated tool written in Ruby for creating card images from spreadsheets (CSV files). 
+
+Also note that the initial deck builder uses “squib”, which will only handle PNG and SVG images/icons (not JPEGs). 
+See [squib](https://squib.rocks/) and [docs](https://squib.readthedocs.io/)
 
 If you use the Databox template (or similar) you will see the following important initial files: 
 
@@ -193,7 +221,7 @@ The default squib builder will build three outputs:
 - Card “atlas” images (PNG files named after the card back, “_Atlas_” and a page number), to be used in the virtual tabletop interface, where one image includes the fronts of the several cards. There is a different atlas for each card back in the deck. 
 - Printable card PDF files (named after the card back and “_output”), which have cut markings for easily cutting out a copy of each card. (although currently there will not be enough back back images to go around…). 
 
-# Importing Existing Cards
+## Re-building Existing Cards
 
 If you have already created your cards elsewhere (e.g. using InDesign or Illustrator) then the simplest way to make them available within Cardographer is to currently to use a simple Squib card generator which uses your existing full-card images on otherwise blank cards. 
 See the [MRT cards](https://github.com/MixedRealityLab/cardographer-platform/tree/main/examples/squib/MRT) builder as an example.
