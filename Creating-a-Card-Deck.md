@@ -156,7 +156,7 @@ Then:
 - Populate the CSV file column "frontUrl" with the respective card face image URL
 - Re-upload the card definition CSV file
 
-That's all. 
+That's all. In fact, you might want to "Disable re-build" in the Deck settings so that you don't accidentally break anything you have uploaded.
 
 If you now want to share the deck electronically (i.e. in the Cardographer webapp) then create a new session and add this deck to it, then share the session's "cards" URL.
 
