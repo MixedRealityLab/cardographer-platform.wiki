@@ -17,7 +17,7 @@ The site admin can (a) make you a "Deck Builder", which will allow you to create
 
 If you need to log in, then in the “Log in” tab, enter the email used at registration and the password set from the confirmation email link. 
 
-<img width="400" alt="login w reset" src="https://github.com/user-attachments/assets/100e6c81-d7e7-48a1-aed4-e7460d1495fb">
+<img width="300" alt="login w reset" src="https://github.com/user-attachments/assets/100e6c81-d7e7-48a1-aed4-e7460d1495fb">
 
 If you forget your password use the "forgot password" link to request a(nother) password reset email.
 
@@ -30,7 +30,7 @@ This will allow you to browse public decks.
 
 Log out (including as a guest) with the "Users" tab, e.g.
 
-<img width="400" alt="users tab as guest" src="https://github.com/user-attachments/assets/48534a27-9d1b-4ca1-b3f8-485020d90ebb">
+<img width="300" alt="users tab as guest" src="https://github.com/user-attachments/assets/48534a27-9d1b-4ca1-b3f8-485020d90ebb">
 
 # Users 
 
