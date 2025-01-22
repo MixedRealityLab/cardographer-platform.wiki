@@ -23,7 +23,7 @@ You need to create a Miro board and linked Cardographer Session, as per [the wik
 
 For example, a single frame with one main card area ("All Cards"), 2 hand areas ("@P1" and "@P2") and one "Spotlight" area:
 
-<img alt="miro board example" src="https://github.com/user-attachments/assets/f0ebd768-221d-415f-b7fc-349351eba70c">
+<img alt="miro board example" width="300" src="https://github.com/user-attachments/assets/f0ebd768-221d-415f-b7fc-349351eba70c">
 
 Add all the cards you are going to use to the board, e.g. using the Miro Cardographer plugin, "Session" tab as per [the wiki](https://github.com/MixedRealityLab/cardographer-platform/wiki/Using-Cardographer-with-Miro).
 
@@ -34,7 +34,7 @@ Save a snapshot of the board using the Miro Cardographer plugin.
 Open the session in the Cardographer website (e.g. from the open icon in the Miro plugin) and on the session "Details" tab ensure the "Live session support" is enabled, and click "Save". 
 You should now need "Join" and "Join (readonly)" buttons:
 
-<img alt="session details with join" src="https://github.com/user-attachments/assets/a11956a1-62f2-407f-8283-5d5fe912fcba">
+<img alt="session details with join" width="300" src="https://github.com/user-attachments/assets/a11956a1-62f2-407f-8283-5d5fe912fcba">
 
 Each button just opens a corresponding URL, i.e. a live view for this session, or a readonly live view.
 The URL includes a joining code.
