@@ -119,4 +119,11 @@ But changing a Miro board, downloading it and Uploading it again to Cardographer
 
 If you create a new session in this way then it will not be associated with the right Deck, so you will need to do this as above ("Using a Deck").
 
+# Appendix: Changing Session
+
+If you have a Miro board linked to a Cardographer Session then you can unlink it in the Miro Cardographer plugin by clicking the small "x" next to the session title. The view will now switch to a list of your Cardographer sessions.
+
+You can link the Miro board back to the Cardographer session by selecting it here, or you can link it to another session or a new session.
+Note that you cannot link two Miro boards to the same Cardographer session.
+
  
