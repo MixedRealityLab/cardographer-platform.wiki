@@ -135,9 +135,14 @@ You can also use this view to deal out cards:
 
 # Saving Session State
 
-To do 
+If all users leave a Live Session then the state is forgotten.
+The next time a user joins that Live Session it's original state is loaded from the most recent session Snapshot saved from the Miro plugin.
+
+So normally you should save a new Snapshot of the Session (from the plugin "Session" tab) at the end of the session.
 
 # Live Sessions Without Miro
 
-To do
-
+If you start/join a Cardographer Live Session View without the Miro plugin running then it will just take the last saved session state, not the current state of the Miro board.
+The connection icon will be grey to remind you that this is not sync'd with Miro.
+You can select and move cards around.
+But when everyone leaves the session the state will be discarded; if you start the Live View again it will return to the last saved session state.
