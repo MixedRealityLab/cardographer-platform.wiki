@@ -1,13 +1,31 @@
-Once logged in there are (currently) three main tabs: Decks, Sessions and Analyses.  
+Once logged in there are four main tabs: Decks, Sessions, Analyses and Users.  
 
 If the main tabs are not visible (e.g. if you are looking at the details of the specific deck or session) then a left arrow will be visible at the top left of the page (next to the “Cardographer” title) which will take you “back” to the main tabs. 
 
 # Decks 
 
-The decks tab is used when designed new card decks or importing information about existing card decks for use in the platform. It shows a list of the user’s current card decks. 
+The decks tab is used when designed new card decks or importing information about existing card decks for use in the platform. It shows a list of decks including public decks and the user’s current card decks. 
 
 ![image](https://user-images.githubusercontent.com/194427/160412105-7748deaf-b60f-4142-af10-0b82edcbb779.png)
 
+## Deck details
+
+Selecting a deck shows details of that deck, e.g. it's title, description and authors.
+
+![deck_details](https://github.com/user-attachments/assets/eb6fcd5a-3649-40b8-b555-8ffa36fe1490)
+
+There are also other tabs for the deck. The "Cards" tab show a list of the cards and their images:
+
+![deck_cards](https://github.com/user-attachments/assets/ce5cc9e9-8fad-4084-aedf-0f98784b9a33)
+
+## WebApp view
+
+The "WebApp" tab opens a custom view for browsing the cards in the deck that works well on a mobile phone.
+You can copy and distribute this URL to make the deck available to other people.
+
+![webapp](https://github.com/user-attachments/assets/5f2ebf7e-de55-4802-8271-a9f0105c750d)
+
+Note that the WebApp tab will not be present if the deck is still being created.
 
 # Sessions 
 
