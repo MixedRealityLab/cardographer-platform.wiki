@@ -29,7 +29,7 @@ Note that the WebApp tab will not be present if the deck is still being created.
 
 # Sessions 
 
-A “session” represents a specific event or activity in which cards have been or will be used. The tab shows the user’s current sessions. “Archived” sessions are saved but not shown by default. At present (2021-12-09) sessions are normally only created by uploading (importing) a snapshot that has been downloaded from a Miro session for subsequent analysis. 
+A “session” represents a specific event or activity in which cards have been or will be used. The tab shows the user’s current sessions. “Archived” sessions are saved but not shown by default. At present (2025-01-22) sessions are normally only created by to use Cardographer with Miro (see separate page). 
 
 ![image](https://user-images.githubusercontent.com/194427/160412297-1b5e82a4-b735-4afa-ab4c-c85b72934c48.png)
 
@@ -39,5 +39,7 @@ An “analysis” allows the user to analyse how cards have been used in one or 
 
 ![image](https://user-images.githubusercontent.com/194427/160412345-594968d5-2486-466b-8c42-abb33effeb9d.png)
 
+# Users
 
+For information about the "Users" tab and accounts see the Registration page on the wiki.
  
