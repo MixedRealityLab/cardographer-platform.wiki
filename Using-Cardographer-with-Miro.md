@@ -27,43 +27,41 @@ This will show a list of all your current Cardographer sessions; scroll to the b
 
 <img width="300" alt="miro cardographer app create new session" src="https://user-images.githubusercontent.com/194427/209129767-ebf873a0-201c-4c1a-9459-d6be7397e4de.png">
 
-Note, the next step will hopefully change as it is currently effectively a bug; with a bit of luck you would immediate see a new session with the same name as the board. In the mean time...
+This will create a new session and link it to this Miro board. However, at this point the title is not very helpful (it is the Miro URL) and there are no card decks associated with the session. 
 
-Click the "open" icon (top right in the Cardographer miro app) to open the Cardographer website and select "Create Blank Session":
+Note, if have reached your session quota then you will not be able to create a new session and you need to delete an old session (in the Cardographer website) or ask the site admin to increase your quota.
 
-<img width="300" alt="cardographer create new session" src="https://user-images.githubusercontent.com/194427/209130527-100d2d14-8fe7-4a23-955a-d4b9cadefb0b.png">
-
-Give the new session an appropriate name (and optionally description); make sure you "Save" the changes:
+If the session was created OK then click the "open" icon (top right in the Cardographer miro app) to open the new session Cardographer website and give the new session an appropriate name (and optionally description); make sure you "Save" the changes:
 
 <img width="300" alt="cardographer session details" src="https://user-images.githubusercontent.com/194427/209131165-362a2670-4a09-4c19-97aa-9e9880c909fe.png">
 
-Go back to the Miro board and close and re-open the Cardographer Miro App; you should now be able to select your new Cardographer session from the list,
-
-<img width="300" alt="miro cardographer app session with no cards" src="https://user-images.githubusercontent.com/194427/209132149-1a587f76-158f-4e1f-994b-10ee155095b4.png">
-
-# Using a Deck
-
-From the Cardographer Miro app, click the "open" icon (top right) to open the corresponding session in the Cardographer website, then select the "Decks" tab,
+Then select the session's "Decks" tab,
 
 <img width="300" alt="cardographer session decks" src="https://user-images.githubusercontent.com/194427/209132703-fd966a4c-ffe9-49b0-82c7-9dd1a507ea9a.png">
 
 Select the deck(s) that you want to use with this board/session and click "Save" (at the bottom).
+(You can come back to the session in Cardographer at any point and update the list of decks associated with it.)
+
+Go back to the Miro board and close and re-open the Cardographer Miro App; 
+the Cardographer plugin should show your session title and two tabs, "Live" and "Session" (see below).
 
 # Adding Cards
 
-Back in Miro, close and reopen the Cardographer Miro App, selecting the correct session if required, and you should see a list of the cards in the deck(s) that you have associated with this board's session,
+In Miro, with the Cardographer Miro App open and linked to a session (as above), on the "Session" tab you should see a list of the cards in the deck(s) that you have associated with this board's session,
 
-<img width=300 alt="miro cardographer app session cards list" src="https://user-images.githubusercontent.com/194427/209133258-b8379e01-192d-4b72-86ea-8734b2009e0e.png">
+<img width=300 alt="miro cardographer app session cards list" src="https://github.com/user-attachments/assets/61d14ef4-7940-4ece-bb98-1f393d3b3792">
 
 Expand the details for a card, and click "Add" to add it to the board,
 
-<img width=300 alt="miro cardographer app session cards" src="https://user-images.githubusercontent.com/194427/209133157-f1083385-e28a-480b-adac-91f875414fcd.png">
+<img width=300 alt="miro cardographer app session cards" src="https://github.com/user-attachments/assets/86313dc7-c832-4306-babe-f5590e06ebaf">
 
 Move and resize the card as appropriate for use on your Miro board.
 
-You can save the state of the Miro Board to the corresponding Cardographer session at any point using the "Save Session" button in the Cardographer Miro app,
+You can save the state of the Miro Board to the corresponding Cardographer session at any point using the "Save Session" button in the Cardographer Miro app (above). 
+Each save is called a "Snapshot". Give it a description BEFORE you save it.
 
-<img width=500 alt="miro cardographer app and one card" src="https://user-images.githubusercontent.com/194427/209134021-4e3d567a-6981-4450-88e5-54d0cc67a119.png">
+Note, if have reached your snapshot quota then you will not be able to create a new session snapshot and you need to delete an old snapshot (in the Cardographer website, you can find a session's snapshots in it's "Data" tab) or ask the site admin to increase your quota.
+
 
 # Structuring a Board
 
@@ -72,6 +70,8 @@ In particular:
 - Each Miro "Frame" can be treated as a separate area or activity. For example, several groups using the same Miro board could each work in a different frame, or different stages of an activity might be done in different frames. Make sure that you give Miro frames meaningful titles.
 - Cards that are outside of all Miro frames may be ignored completely.
 - Cards that are inside a Miro shape are assumed to be associated with that shape. Usually the shape will be a rectangle, and you shape's text will be its label or meaning. For example, you could sort cards into either a box (shape) labeled "keep" or one labeled "discard".
+- A shape with (for example) "@Player1" at the end of its title/content is assumed to be reserved for "Player1" in the live app, i.e. it is "Player1"'s hand.
+- A shape with the text "Spotlight" is used by the live app to highlight cards, so any board to be used with the live app should normally have a brightly coloured "Spotlight" shape in it.
 
 So in miro you should normally make one or more frames as top-level “card use areas”, and add shapes (e.g. rectangles) within that to create regions in which cards can be placed which have more specific meanings.  
 
