@@ -15,11 +15,11 @@ The site admin can (a) make you a "Deck Builder", which will allow you to create
 
 # Login
 
-If you need to log in, then enter the email and password used at registration and “Log in”. 
+If you need to log in, then in the “Log in” tab, enter the email used at registration and the password set from the confirmation email link. 
 
 <img width="400" alt="login w reset" src="https://github.com/user-attachments/assets/100e6c81-d7e7-48a1-aed4-e7460d1495fb">
 
-If you forget your password use the "forgot password" link to request a password reset email.
+If you forget your password use the "forgot password" link to request a(nother) password reset email.
 
 ## Guest login
 
