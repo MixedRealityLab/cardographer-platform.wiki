@@ -1,5 +1,12 @@
 2022-12-22 – updated for plugin 
 
+# Overview
+
+A Cardographer Session can be linked to a Miro board. This allows you to:
+- easily add Cardographer cards to the Miro board,
+- save and analyse the state of the Miro board in Cardographer - see [analysis](https://github.com/MixedRealityLab/cardographer-platform/wiki/Analysing-Card-Use),
+- use the Cardographer Live Session view alongside Miro - see [live view](https://github.com/MixedRealityLab/cardographer-platform/wiki/Live-Session-View).
+
 # Prerequisites
 
 [Miro](https://miro.com/) is an online collaborative whiteboard system. 
