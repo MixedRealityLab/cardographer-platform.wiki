@@ -70,7 +70,7 @@ select the "Setup" tab:
 <img width="250" alt="live app setup tab" src="https://github.com/user-attachments/assets/3ecd03fc-1bca-40fe-b72b-8a4f6235c736">
 
 Currently the live app will only show the state in one Miro Frame at a time. 
-If your Miro board has multiple frames when choose the frame you want to work with using the "Active Board" selector.
+If your Miro board has multiple frames then choose the frame you want to work with using the "Active Board" selector.
 
 If your Miro board has shapes (zones) with "@NAME" in their content then these are assumed to identify roles, and appear in the list here.
 Use these selectors to assign users (identified by the Nickname they joined with) to roles.
@@ -105,6 +105,7 @@ If there are NO cards in the Spotlight zone then the 3 buttons at the right of t
 
 To move a card, select it (click on the card image) and the up or down arrows in the centre should highlight. 
 Click the arrow to move the card; a spinner will display while this is in progress.
+
 Note that the extreme left and right sides of the card views are used to scroll the cards, so if you have trouble selecting a card try closer to the middle of the screen.
 
 # Session Sync
