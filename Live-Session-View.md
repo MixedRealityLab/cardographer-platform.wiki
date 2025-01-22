@@ -8,7 +8,14 @@ The mobile-friendly live session view can be used alongside a Miro session to pr
 - a separate "hand" of cards for each user,
 - dealing cards to users.
 
-It is similar to the Deck/Session WebApp view, but that only allows you to look through all the cards associated with a deck or session.
+Practically, the Session Live View 
+- can sync to the current Miro board state (via the Miro Cardographer plugin),
+- displays the cards in two different zones (shapes) of the current board (and frame) at the same time,
+- allows users to select and move cards between those zones (assuming they are non-readonly).
+
+<img width="250" alt="live view example with 2 zones" src="https://github.com/user-attachments/assets/b1404358-0bbf-4ff1-8648-d117489d6ea5">
+
+(The existing Deck/Session WebApp view allows you to look through all of the cards associated with a deck or session, plus filter and select at random, but this is NOT linked to the actual board state.)
 
 # Setting up a Live Session
 
